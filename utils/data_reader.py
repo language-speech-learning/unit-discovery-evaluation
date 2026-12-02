@@ -258,6 +258,8 @@ class Reader:
                 with open(file, "r") as f:
                     if file.stem not in grids: # Create a new TextGrid for each file
                         grids[file.stem] = textgrids.TextGrid()
+                        grids[file.stem]["words"] = []
+                        grids[file.stem]["phones"] = []
                     if "phone" in str(file):
                         for line in f:
                             line = line.split()
@@ -280,8 +282,6 @@ class Reader:
                                 textgrids.Interval(text, onset, offset)
                             )
                             duration += offset - onset
-                    else:
-                        raise ValueError("Text files must be saved in 'phone' and 'word directories.")
                     
             else:
                 raise ValueError("Gold directory format unsupported.")
@@ -400,7 +400,7 @@ class Reader:
                 tg = textgrids.TextGrid(file_ref)[gold_type]
             elif self.gold_format == '.txt':
                 assert gold_type == "words"
-                tg = textgrids.TextGrid()
+                tg = []
                 with open(file_ref, 'r') as f:
                     for line in f:
                         line = line.split()

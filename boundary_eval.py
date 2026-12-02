@@ -15,6 +15,17 @@ from utils.metric_schema import *
 from utils.data_reader import Reader
 
 
+def parse_tolerance(value: str):
+    """Parses numeric string to int if whole number, else float."""
+    try:
+        val = float(value)
+        return int(val) if val.is_integer() else val
+    except ValueError:
+        raise argparse.ArgumentTypeError(
+            f"Invalid tolerance value: '{value}'. Must be an integer or float."
+        )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=".")
     parser.add_argument(
@@ -62,7 +73,7 @@ if __name__ == "__main__":
         "--tolerance",
         help="the tolerance in number of frames if int, else tolerance in seconds.",
         default=1,
-        type=Union[int|float],
+        type=parse_tolerance,
     )
     parser.add_argument(
         "--split_utterances",
